@@ -195,14 +195,30 @@ return 'I learned the meaning of "'+w+'" from this example.';
 }
 
 function saudiExampleTranslation(word,sentence){
-const meaning=offlineMeaning(word);
-if(!meaning)return "ترجمة الجملة باللهجة السعودية غير متوفرة لهالكلمة حالياً.";
-const m=String(meaning).split(/[،/]/)[0].trim();
-if(sentence.startsWith("I want to "))return "أبي "+m+" شيء مفيد اليوم.";
-if(sentence.startsWith("She spoke "))return "هي تكلمت "+m+" وقت الاجتماع.";
-if(sentence.startsWith("It is important to stay "))return "مهم إنك تكون "+m+" بالمواقف الصعبة.";
-if(sentence.startsWith("The "))return "كان "+m+" شيء مهم لفريقنا.";
-return "تعلمت معنى كلمة "+word+" من هالمثال.";
+const w=String(word||"").toLowerCase();
+const raw=offlineMeaning(w);
+const gloss=String(raw||"").split(/[،/]/)[0].replace(/\\s*\\([^)]*\\)/g,"").trim();
+const verbForms={
+accept:"أقبل",achieve:"أحقق",act:"أتصرف",add:"أضيف",admit:"أعترف",advise:"أنصح",agree:"أوافق",allow:"أسمح",answer:"أجاوب",appear:"أظهر",apply:"أقدّم",arrange:"أرتّب",ask:"أسأل",attend:"أحضر",avoid:"أتجنب",become:"أصير",begin:"أبدأ",believe:"أصدق",borrow:"أستعير",break:"أكسر",bring:"أجيب",build:"أبني",buy:"أشتري",call:"أتصل",care:"أهتم",carry:"أحمل",catch:"أمسك",change:"أغيّر",choose:"أختار",clean:"أنظف",close:"أقفل",collect:"أجمع",come:"أجي",compare:"أقارن",complain:"أشتكي",complete:"أكمل",consider:"أفكر في",continue:"أكمل",control:"أتحكم في",cook:"أطبخ",copy:"أنسخ",create:"أسوي",cry:"أبكي",cut:"أقص",dance:"أرقص",decide:"أقرر",deliver:"أوصل",describe:"أوصف",develop:"أطوّر",discover:"أكتشف",discuss:"أناقش",do:"أسوي",draw:"أرسم",dream:"أحلم",drink:"أشرب",drive:"أسوق",eat:"آكل",encourage:"أشجع",enjoy:"أستمتع",enter:"أدخل",explain:"أشرح",explore:"أستكشف",fail:"أفشل",fall:"أطيح",feel:"أحس",fight:"أقاتل",find:"ألقى",finish:"أخلص",fix:"أصلح",fly:"أطير",follow:"أتبع",forget:"أنسى",forgive:"أسامح",get:"أحصل على",give:"أعطي",go:"أروح",grow:"أكبر",guess:"أتوقع",happen:"يصير",hate:"أكره",have:"عندي",hear:"أسمع",help:"أساعد",hide:"أخبي",hit:"أضرب",hope:"أتمنى",imagine:"أتخيل",improve:"أحسّن",include:"أضيف",increase:"أزيد",inform:"أبلغ",invite:"أعزم",join:"أنضم",jump:"أنط",keep:"أحتفظ بـ",kick:"أركل",know:"أعرف",learn:"أتعلم",leave:"أطلع",lend:"أسلّف",let:"أخلي",lie:"أستلقي",like:"أحب",listen:"أسمع",live:"أعيش",look:"أطالع",lose:"أخسر",love:"أحب",make:"أسوي",manage:"أدير",mean:"أقصد",meet:"أقابل",mention:"أذكر",mind:"أمانع",miss:"أفتقد",move:"أتحرك",need:"أحتاج",notice:"ألاحظ",offer:"أعرض",open:"أفتح",organize:"أنظم",paint:"أرسم",pass:"أمر",pay:"أدفع",pick:"أختار",plan:"أخطط",play:"ألعب",prefer:"أفضل",prepare:"أجهز",present:"أعرض",prevent:"أمنع",produce:"أنتج",promise:"أوعد",protect:"أحمي",prove:"أثبت",provide:"أوفر",pull:"أسحب",push:"أدفع",put:"أحط",read:"أقرأ",realize:"أستوعب",receive:"أستلم",recognize:"أتعرف على",recommend:"أنصح",reduce:"أقلل",refuse:"أرفض",remember:"أتذكر",repair:"أصلح",repeat:"أكرر",reply:"أرد",report:"أبلغ",rest:"أرتاح",return:"أرجع",ride:"أركب",rise:"أرتفع",run:"أركض",save:"أحفظ",say:"أقول",see:"أشوف",seem:"أبان",sell:"أبيع",send:"أرسل",share:"أشارك",show:"أوري",sing:"أغني",sit:"أجلس",sleep:"أنام",smile:"أبتسم",solve:"أحل",speak:"أتكلم",spend:"أقضي",stand:"أوقف",start:"أبدأ",stay:"أظل",stop:"أوقف",study:"أذاكر",suggest:"أقترح",support:"أدعم",swim:"أسبح",take:"آخذ",talk:"أسولف",teach:"أعلّم",tell:"أقول",think:"أفكر",throw:"أرمي",touch:"ألمس",train:"أتدرب",travel:"أسافر",try:"أحاول",turn:"ألف",understand:"أفهم",use:"أستخدم",visit:"أزور",wait:"أنتظر",wake:"أصحى",walk:"أمشي",want:"أبي",warn:"أحذر",wash:"أغسل",watch:"أتابع",win:"أفوز",wish:"أتمنى",work:"أشتغل",write:"أكتب"
+};
+const adjectiveOverrides={able:"قدّها",afraid:"خايف",alive:"عايش",amazing:"مذهل",angry:"معصّب",anxious:"متوتر",attractive:"جذاب",available:"متوفر",aware:"منتبه",bad:"سيئ",beautiful:"جميل",big:"كبير",brave:"شجاع",bright:"ذكي",broken:"خربان",careful:"حريص",certain:"متأكد",cheap:"رخيص",clean:"نظيف",clear:"واضح",clever:"ذكي",comfortable:"مرتاح",confident:"واثق",conscious:"واعي",dangerous:"خطير",dark:"مظلم",different:"مختلف",difficult:"صعب",easy:"سهل",effective:"فعّال",empty:"فاضي",excellent:"ممتاز",excited:"متحمس",expensive:"غالي",familiar:"مألوف",famous:"مشهور",fast:"سريع",fine:"تمام",free:"مجاني",fresh:"طازج",friendly:"ودود",funny:"مضحك",good:"زين",grateful:"ممتن",great:"رائع",happy:"مبسوط",hard:"صعب",healthy:"صحي",helpful:"متعاون",honest:"صادق",important:"مهم",impossible:"مستحيل",independent:"مستقل",intelligent:"ذكي",interesting:"مثير للاهتمام",kind:"طيب",large:"كبير",late:"متأخر",lazy:"كسول",lonely:"وحيد",lucky:"محظوظ",nervous:"متوتر",nice:"لطيف",normal:"عادي",old:"قديم",patient:"صبور",perfect:"مثالي",polite:"مؤدب",poor:"فقير",popular:"مشهور",possible:"ممكن",powerful:"قوي",proud:"فخور",quiet:"هادي",ready:"جاهز",real:"حقيقي",rich:"غني",safe:"آمن",serious:"جاد",short:"قصير",sick:"تعبان",simple:"بسيط",slow:"بطيء",smart:"ذكي",special:"مميز",strong:"قوي",successful:"ناجح",sure:"متأكد",sweet:"حلو",tall:"طويل",terrible:"سيئ جداً",tired:"تعبان",true:"صحيح",useful:"مفيد",valuable:"قيّم",warm:"دافئ",weak:"ضعيف",weird:"غريب",wet:"مبلول",wide:"واسع",wise:"حكيم",wonderful:"رائع",wrong:"غلط",young:"صغير"};
+const adverbOverrides={actually:"فعلياً",almost:"تقريباً",already:"من قبل",always:"دايم",badly:"بشكل سيئ",carefully:"بحذر",certainly:"أكيد",clearly:"بوضوح",completely:"بالكامل",definitely:"بالتأكيد",easily:"بسهولة",especially:"خصوصاً",exactly:"بالضبط",finally:"أخيراً",fortunately:"لحسن الحظ",frequently:"بشكل متكرر",generally:"غالباً",happily:"بسعادة",hardly:"بالكاد",immediately:"على طول",incredibly:"بشكل مذهل",instead:"بدل كذا",just:"بس",loudly:"بصوت عالي",mostly:"غالباً",necessarily:"بالضرورة",normally:"عادة",obviously:"واضح",often:"غالباً",particularly:"خصوصاً",personally:"بالنسبة لي",quickly:"بسرعة",quietly:"بهدوء",really:"صدق",recently:"مؤخراً",seriously:"بجدية",slowly:"ببطء",sometimes:"أحياناً",suddenly:"فجأة",together:"مع بعض",usually:"عادة",well:"بشكل زين"};
+if(sentence.startsWith("I want to ")){
+const action=verbForms[w]||(gloss?(gloss.startsWith("ي")?"أ"+gloss.slice(1):gloss):"أستخدم هالكلمة");
+return "أبي "+action+" شيء مفيد اليوم.";
+}
+if(sentence.startsWith("She spoke ")){
+const adverb=adverbOverrides[w]||gloss||"بشكل واضح";
+return "هي تكلمت "+adverb+" وقت الاجتماع.";
+}
+if(sentence.startsWith("It is important to stay ")){
+const adjective=adjectiveOverrides[w]||gloss||"بشكل مناسب";
+return "مهم إنك تظل "+adjective+" إذا واجهت مواقف صعبة.";
+}
+if(sentence.startsWith("The ")){
+return "كان "+(gloss||"هالشي")+" مهم لفريقنا.";
+}
+return "تعلمت وش تعني كلمة "+w+" من هالمثال.";
 }
 
 function saySentence(sentence){say(sentence)}
