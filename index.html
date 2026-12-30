@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>English Vocabulary Quiz</title>
+<style>
+body{font-family:Arial;background:#101827;color:white;padding:18px}
+h1{text-align:center;color:#60a5fa}
+.question{background:#1e293b;padding:15px;margin:14px 0;border-radius:12px}
+label{display:block;padding:9px}
+button{background:#2563eb;color:white;border:0;padding:14px;border-radius:9px;width:100%;font-size:17px}
+#result{text-align:center;font-size:22px;margin:20px}
+</style>
+</head>
+<body>
+<h1>English Vocabulary Quiz</h1>
+<p>Choose the correct answer for each question.</p>
+<form id="quiz"></form>
+<button onclick="checkAnswers()" type="button">Check My Answers</button>
+<div id="result"></div>
+<script>
+const questions = [
+["What does bald mean?",["Having no hair","Very tall","Very young","Very strong"],0],
+["What does challenge mean?",["To sleep","To compete or test","To forget","To escape"],1],
+["What does weave through mean?",["To move through by turning","To stand still","To fall down","To disappear"],0],
+["What does hurl mean?",["To catch","To throw forcefully","To hide","To build"],1],
+["What does burst mean?",["To explode","To recover","To grow","To travel"],0],
+["What does recover mean?",["To get better","To get lost","To become angry","To break"],0],
+["What does inconceivable mean?",["Easy to understand","Impossible to imagine","Very common","Very simple"],1],
+["What does impractical mean?",["Useful","Not convenient","Expensive","Beautiful"],1],
+["What does limited mean?",["Unlimited","Kept within a boundary","Very large","Free"],1],
+["What is a status symbol?",["A sign of social standing","A type of food","A school subject","A building"],0],
+["What does cash in mean?",["To lose money","To make money from something","To borrow money","To save time"],1],
+["What is a franchise?",["A branch of a company","A type of sport","A person","A country"],0],
+["What does revolutionize mean?",["To greatly change","To destroy completely","To repeat","To refuse"],0],
+["What does gather mean?",["To separate","To come together","To disappear","To travel"],1],
+["What does witness mean?",["To see an event","To create a story","To forget","To explain"],0],
+["What is a bobby pin?",["A hairpin","A key","A small book","A tool"],0],
+["What does obsolete mean?",["Modern","Outdated","Popular","Useful"],1],
+["What is a vault?",["A safe","A garden","A vehicle","A classroom"],0],
+["What does withstand mean?",["To resist or survive","To give up","To follow","To invite"],0],
+["What does transparent mean?",["Open and honest","Very secret","Very old","Dangerous"],0],
+["What does hub mean?",["A center","An ending","A mistake","A wall"],0],
+["What does vibrant mean?",["Strong and active","Weak and quiet","Old and broken","Empty"],0],
+["What does thriving mean?",["Prosperous and strong","Failing","Sleeping","Missing"],0],
+["What does ambitious mean?",["Determined to succeed","Afraid to try","Lazy","Uninterested"],0],
+["What does diversify mean?",["To make more varied","To make smaller","To remove","To repeat"],0]
+];
+const form=document.getElementById("quiz");
+questions.forEach((q,i)=>{
+let div=document.createElement("div");
+div.className="question";
+div.innerHTML=`<b>${i+1}. ${q[0]}</b>`+
+q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("");
+form.appendChild(div);
+});
+function checkAnswers(){
+let score=0, unanswered=0;
+questions.forEach((q,i)=>{
+let selected=document.querySelector(`input[name="q${i}"]:checked`);
+if(!selected){unanswered++;return;}
+if(Number(selected.value)===q[2])score++;
+});
+document.getElementById("result").innerHTML=
+`Your score: ${score} / ${questions.length}<br>Unanswered: ${unanswered}`;
+}
+</script>
+</body>
+</html>
