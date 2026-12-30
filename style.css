@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
-:root{--ink:#172033;--muted:#68738a;--line:#e4e9f1;--paper:#fff;--bg:#f3f6fb;--blue:#315ee8;--blue-dark:#2348c5;--green:#168653;--red:#c43d4b}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 10% 0%,#e8efff 0,transparent 34%),var(--bg);font-family:"DM Sans",Arial,sans-serif}
+:root{--ink:#172033;--muted:#68738a;--line:#e4e9f1;--paper:#fff;--bg:#080808;--blue:#315ee8;--blue-dark:#2348c5;--green:#168653;--red:#c43d4b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);background:radial-gradient(circle at 10% 0%,#202020 0,transparent 34%),var(--bg);font-family:"DM Sans",Arial,sans-serif}
 .app{width:min(900px,calc(100% - 32px));margin:42px auto 30px}.hero{padding:34px 36px;border-radius:24px;color:#fff;background:linear-gradient(125deg,#172a62,#315ee8 70%,#6586ff);box-shadow:0 18px 40px rgba(38,74,170,.18)}
 .eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;opacity:.8}h1{margin:12px 0 8px;font:800 clamp(28px,5vw,42px)/1.12 Manrope,sans-serif;letter-spacing:-.8px}.hero p{margin:0;color:#e3eaff;font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}.meta span{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);padding:7px 11px;border-radius:99px;font-size:12px}
