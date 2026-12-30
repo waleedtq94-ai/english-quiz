@@ -1,71 +1,73 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>English Vocabulary Quiz</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English Workbook Quiz</title>
 <style>
-body{font-family:Arial;background:#101827;color:white;padding:18px}
-h1{text-align:center;color:#60a5fa}
-.question{background:#1e293b;padding:15px;margin:14px 0;border-radius:12px}
-label{display:block;padding:9px}
-button{background:#2563eb;color:white;border:0;padding:14px;border-radius:9px;width:100%;font-size:17px}
-#result{text-align:center;font-size:22px;margin:20px}
+:root{--blue:#315ee8;--ink:#172033;--muted:#68738a;--line:#e4e9f1}
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:var(--ink);font-family:Arial,sans-serif}
+.wrap{width:min(880px,calc(100% - 28px));margin:30px auto}
+.hero{padding:30px;border-radius:22px;color:#fff;background:linear-gradient(125deg,#172a62,#315ee8 72%,#6586ff);box-shadow:0 15px 35px #294b9a24}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:bold;opacity:.8}h1{font-size:clamp(28px,5vw,42px);margin:12px 0 8px}.hero p{color:#e3eaff;margin:0}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.tags span{font-size:12px;padding:7px 11px;border:1px solid #ffffff55;border-radius:30px;background:#ffffff18}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px;box-shadow:0 9px 28px #192b500c}
+.progress-head{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;font-weight:bold}.track{height:7px;background:#edf0f6;border-radius:9px;margin:13px 0 20px;overflow:hidden}.track div{height:100%;width:0;background:linear-gradient(90deg,#315ee8,#7b96ff);transition:width .2s}
+.question{padding:18px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}.qtitle{font-weight:bold;line-height:1.5;display:flex;gap:10px}.num{background:#edf2ff;color:var(--blue);border-radius:9px;padding:7px 9px;align-self:flex-start}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0 0 40px}.option{display:flex;align-items:center;gap:9px;border:1px solid var(--line);padding:11px;border-radius:11px;cursor:pointer;font-size:14px}.option:hover{background:#f8faff;border-color:#9db2ff}.option input{accent-color:var(--blue)}.option.correct{background:#effaf4;border-color:#62bd91}.option.wrong{background:#fff3f4;border-color:#e39aa2}
+.feedback{font-size:12px;font-weight:bold;margin:9px 0 0 40px}.good{color:#168653}.bad{color:#c43d4b}
+.actions{display:flex;justify-content:space-between;gap:10px;margin-top:22px}button{border:0;border-radius:11px;padding:13px 18px;font-weight:bold;font-size:14px;cursor:pointer}.primary{background:var(--blue);color:white}.light{background:#eef1f7;color:#43506a}.result h2{margin:0 0 6px}.result p{color:var(--muted)}.score{font-size:36px;color:var(--blue);font-weight:bold}.summary{display:flex;gap:9px;flex-wrap:wrap}.summary span{background:#f2f5fa;padding:9px 12px;border-radius:9px;font-size:13px;font-weight:bold}footer{text-align:center;color:#8993a5;font-size:12px;padding:22px}
+@media(max-width:600px){.wrap{margin:12px auto}.hero{padding:23px 20px}.panel{padding:17px 14px}.options{grid-template-columns:1fr;margin-left:0}.feedback{margin-left:0}.actions{flex-direction:column-reverse}button{width:100%}}
 </style>
 </head>
 <body>
+<main class="wrap">
+<header class="hero">
+<div class="eyebrow">ENGLISH • WORKBOOK PRACTICE</div>
 <h1>English Vocabulary Quiz</h1>
-<p>Choose the correct answer for each question.</p>
-<form id="quiz"></form>
-<button onclick="checkAnswers()" type="button">Check My Answers</button>
-<div id="result"></div>
+<p>Test your knowledge with 20 questions from your workbook.</p>
+<div class="tags"><span>20 Questions</span><span>Multiple Choice</span><span>Instant Results</span></div>
+</header>
+<section class="panel">
+<div class="progress-head"><strong id="progressText">0 of 20 answered</strong><span id="progressPct">0%</span></div>
+<div class="track"><div id="progressBar"></div></div>
+<form id="quizForm"><div id="questions"></div><div class="actions"><button type="button" class="light" id="resetBtn">Reset answers</button><button type="submit" class="primary" id="submitBtn">Check My Answers</button></div></form>
+</section>
+<section id="result" class="panel result" hidden aria-live="polite"></section>
+<footer>English workbook revision • Good luck!</footer>
+</main>
 <script>
-const questions = [
-["What does bald mean?",["Having no hair","Very tall","Very young","Very strong"],0],
-["What does challenge mean?",["To sleep","To compete or test","To forget","To escape"],1],
-["What does weave through mean?",["To move through by turning","To stand still","To fall down","To disappear"],0],
-["What does hurl mean?",["To catch","To throw forcefully","To hide","To build"],1],
-["What does burst mean?",["To explode","To recover","To grow","To travel"],0],
-["What does recover mean?",["To get better","To get lost","To become angry","To break"],0],
-["What does inconceivable mean?",["Easy to understand","Impossible to imagine","Very common","Very simple"],1],
-["What does impractical mean?",["Useful","Not convenient","Expensive","Beautiful"],1],
-["What does limited mean?",["Unlimited","Kept within a boundary","Very large","Free"],1],
-["What is a status symbol?",["A sign of social standing","A type of food","A school subject","A building"],0],
-["What does cash in mean?",["To lose money","To make money from something","To borrow money","To save time"],1],
-["What is a franchise?",["A branch of a company","A type of sport","A person","A country"],0],
-["What does revolutionize mean?",["To greatly change","To destroy completely","To repeat","To refuse"],0],
-["What does gather mean?",["To separate","To come together","To disappear","To travel"],1],
-["What does witness mean?",["To see an event","To create a story","To forget","To explain"],0],
-["What is a bobby pin?",["A hairpin","A key","A small book","A tool"],0],
-["What does obsolete mean?",["Modern","Outdated","Popular","Useful"],1],
-["What is a vault?",["A safe","A garden","A vehicle","A classroom"],0],
-["What does withstand mean?",["To resist or survive","To give up","To follow","To invite"],0],
-["What does transparent mean?",["Open and honest","Very secret","Very old","Dangerous"],0],
-["What does hub mean?",["A center","An ending","A mistake","A wall"],0],
-["What does vibrant mean?",["Strong and active","Weak and quiet","Old and broken","Empty"],0],
-["What does thriving mean?",["Prosperous and strong","Failing","Sleeping","Missing"],0],
-["What does ambitious mean?",["Determined to succeed","Afraid to try","Lazy","Uninterested"],0],
-["What does diversify mean?",["To make more varied","To make smaller","To remove","To repeat"],0]
+const quizData=[
+{q:"What does “to gather” mean?",o:["To come together","To separate","To move away","To disappear"],a:0},
+{q:"What does “to witness” mean?",o:["To give advice","To see an event","To help someone","To explain a rule"],a:1},
+{q:"What is a “Bobby pin”?",o:["A safety pin","A hairpin","A sewing needle","A button"],a:1},
+{q:"What does “obsolete” mean?",o:["Very expensive","Outdated","High-tech","Complete"],a:1},
+{q:"What is a “vault”?",o:["A safe","A can","An electric meter","A suitcase"],a:0},
+{q:"What does “to withstand” mean?",o:["To observe closely","To resist or survive","To agree with","To move quickly"],a:1},
+{q:"What does “to affect” mean?",o:["To produce a change","To provide a place for","To accept as normal","To send into space"],a:0},
+{q:"What does “to launch” mean?",o:["To turn back","To send into space","To recover","To separate"],a:1},
+{q:"What does “to take for granted” mean?",o:["To challenge strongly","To accept as part of life","To make money from","To set up a company"],a:1},
+{q:"What does “to establish” mean?",o:["To set up or start","To throw with great force","To get better","To see an event"],a:0},
+{q:"What does “to host” mean?",o:["To oppose an idea","To provide a place for","To burst suddenly","To separate things"],a:1},
+{q:"What does “bald” mean?",o:["Having no hair on the head","Being out of practice","Being very tall","Being badly injured"],a:0},
+{q:"What does “to challenge” mean?",o:["To provide a place","To contest or fight against","To accept without question","To gather together"],a:1},
+{q:"What does “to weave through” mean?",o:["To move through something by turning","To throw with great force","To become outdated","To set up or start"],a:0},
+{q:"What does “to hurl” mean?",o:["To recover slowly","To throw with great force","To see an event","To join a group"],a:1},
+{q:"What does “to burst” mean?",o:["To explode","To resist or survive","To separate","To establish"],a:0},
+{q:"What does “to recover” mean?",o:["To get better","To get lost","To become angry","To break"],a:0},
+{q:"What does “inconceivable” mean?",o:["Impossible to imagine","Easy to remember","Not expensive","Out of practice"],a:0},
+{q:"What does “limited” mean?",o:["Kept within a boundary","Belonging to the state","A branch of a company","Impossible to imagine"],a:0},
+{q:"What is a “status symbol”?",o:["A safety pin","A sign of high social status","A place to store money","A type of space ship"],a:1}
 ];
-const form=document.getElementById("quiz");
-questions.forEach((q,i)=>{
-let div=document.createElement("div");
-div.className="question";
-div.innerHTML=`<b>${i+1}. ${q[0]}</b>`+
-q[1].map((a,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${a}</label>`).join("");
-form.appendChild(div);
-});
-function checkAnswers(){
-let score=0, unanswered=0;
-questions.forEach((q,i)=>{
-let selected=document.querySelector(`input[name="q${i}"]:checked`);
-if(!selected){unanswered++;return;}
-if(Number(selected.value)===q[2])score++;
-});
-document.getElementById("result").innerHTML=
-`Your score: ${score} / ${questions.length}<br>Unanswered: ${unanswered}`;
-}
+const questionsEl=document.getElementById("questions"),form=document.getElementById("quizForm"),resultEl=document.getElementById("result"),submitBtn=document.getElementById("submitBtn");
+function render(){questionsEl.innerHTML=quizData.map((q,i)=>'<section class="question" id="q'+i+'"><div class="qtitle"><span class="num">'+String(i+1).padStart(2,"0")+'</span><span>'+q.q+'</span></div><div class="options">'+q.o.map((v,j)=>'<label class="option"><input type="radio" name="q'+i+'" value="'+j+'"><b>'+String.fromCharCode(65+j)+'.</b> '+v+'</label>').join("")+'</div><div class="feedback" id="f'+i+'"></div></section>').join("");updateProgress()}
+function updateProgress(){let n=quizData.filter((_,i)=>document.querySelector('input[name="q'+i+'"]:checked')).length;document.getElementById("progressText").textContent=n+" of 20 answered";document.getElementById("progressPct").textContent=Math.round(n/20*100)+"%";document.getElementById("progressBar").style.width=(n/20*100)+"%"}
+questionsEl.addEventListener("change",updateProgress);
+form.addEventListener("submit",e=>{e.preventDefault();let score=0,unanswered=0;quizData.forEach((q,i)=>{let selected=document.querySelector('input[name="q'+i+'"]:checked'),section=document.getElementById("q"+i),feedback=document.getElementById("f"+i);section.querySelectorAll(".option").forEach((label,j)=>{label.classList.remove("correct","wrong");if(j===q.a)label.classList.add("correct");if(selected&&Number(selected.value)===j&&j!==q.a)label.classList.add("wrong")});if(!selected){unanswered++;feedback.textContent="Not answered. Correct answer: "+String.fromCharCode(65+q.a)+" — "+q.o[q.a];feedback.className="feedback bad"}else if(Number(selected.value)===q.a){score++;feedback.textContent="Correct!";feedback.className="feedback good"}else{feedback.textContent="Incorrect. Correct answer: "+String.fromCharCode(65+q.a)+" — "+q.o[q.a];feedback.className="feedback bad"}});
+let wrong=20-score-unanswered,pct=Math.round(score/20*100),message=score>=18?"Excellent work!":score>=14?"Good job — keep practicing!":score>=10?"Nice effort — review and try again.":"Keep practicing. You can improve!";
+resultEl.hidden=false;resultEl.innerHTML='<div class="score">'+score+' / 20</div><h2>'+message+'</h2><p>You scored '+pct+'%. Correct answers are highlighted in green.</p><div class="summary"><span>Correct: '+score+'</span><span>Incorrect: '+wrong+'</span><span>Unanswered: '+unanswered+'</span></div>';submitBtn.disabled=true;submitBtn.textContent="Answers Checked";document.querySelectorAll('input[type=radio]').forEach(x=>x.disabled=true);resultEl.scrollIntoView({behavior:"smooth"})});
+document.getElementById("resetBtn").addEventListener("click",()=>{form.reset();document.querySelectorAll(".option").forEach(x=>x.classList.remove("correct","wrong"));document.querySelectorAll(".feedback").forEach(x=>{x.textContent="";x.className="feedback"});resultEl.hidden=true;resultEl.innerHTML="";submitBtn.disabled=false;submitBtn.textContent="Check My Answers";document.querySelectorAll('input[type=radio]').forEach(x=>x.disabled=false);updateProgress();window.scrollTo({top:0,behavior:"smooth"})});
+render();
 </script>
 </body>
 </html>
