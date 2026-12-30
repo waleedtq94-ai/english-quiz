@@ -110,6 +110,19 @@ function photo(id){return "https://images.unsplash.com/"+id+"?auto=format&fit=cr
 function showStories(){const grid=document.getElementById("storyGrid"),view=document.getElementById("storyView");grid.hidden=false;view.hidden=true;document.getElementById("readingIntro").hidden=false;grid.innerHTML="";storyNames[readLevel].forEach((name,i)=>{const c=document.createElement("article");c.className="story-card";const im=document.createElement("img");im.loading="lazy";im.src=photo(photoSets[readLevel][i%3]);im.alt="مشهد واقعي: "+name;const body=document.createElement("div");body.className="story-card-body";const h=document.createElement("h3");h.textContent=(i+1)+". "+name;const p=document.createElement("p");p.textContent="قصة "+readLevel+" باللغة الإنجليزية، مع مشاهد سينمائية ومفردات للتعلّم.";if(i===0){const b=document.createElement("button");b.className="story-open";b.type="button";b.textContent="اقرأ القصة";b.addEventListener("click",openDemo);body.append(h,p,b)}else{const status=document.createElement("span");status.className="story-status";status.textContent="القصة قيد التجهيز";body.append(h,p,status)}c.append(im,body);grid.append(c)})}
 function openDemo(){document.getElementById("storyGrid").hidden=true;document.getElementById("readingIntro").hidden=true;const view=document.getElementById("storyView");view.hidden=false;document.getElementById("storyTitle").textContent=storyNames[readLevel][0];const photos=document.getElementById("storyPhotos");photos.innerHTML="";photoSets[readLevel].forEach((id,i)=>{const im=document.createElement("img");im.src=photo(id);im.alt="صورة واقعية للقصة";im.loading="lazy";photos.append(im)});const text=document.getElementById("storyText");text.innerHTML="";demos[readLevel].forEach(line=>{const p=document.createElement("p");p.className="story-line";line.split(/(\s+)/).forEach(word=>{if(/^\s+$/.test(word)){p.append(document.createTextNode(word));return}const span=document.createElement("span");span.className="story-word";span.textContent=word;span.onclick=()=>translateStoryWord(word.replace(/^[^A-Za-z']+|[^A-Za-z']+$/g,""));p.append(span)});text.append(p)})}
 async function translateStoryWord(word){if(!word)return;const pop=document.getElementById("wordPop");pop.hidden=false;pop.textContent=word+" — جارٍ تحميل الترجمة…";try{const result=await fetch("https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=ar&dt=t&q="+encodeURIComponent(word));const data=await result.json();const arabic=data[0].map(x=>x[0]).join("");pop.textContent=word+" — "+arabic}catch(e){pop.textContent=word+" — تعذّرت الترجمة حالياً"}}
-document.querySelectorAll(".reading-tab").forEach(b=>b.addEventListener("click",()=>{readLevel=b.dataset.readlevel;document.querySelectorAll(".reading-tab").forEach(x=>x.classList.toggle("active",x===b));showStories()}));document.getElementById("backStories").addEventListener("click",showStories);showStories();
+document.querySelectorAll(".reading-tab").forEach(b=>b.addEventListener("click",()=>{readLevel=b.dataset.readlevel;document.querySelectorAll(".reading-tab").forEach(x=>x.classList.toggle("active",x===b));showStories()}));
+/* Reliable in-page navigation, including iOS Safari */
+document.addEventListener("click",function(event){
+  const link=event.target.closest('a[href^="#"]');
+  if(!link)return;
+  const id=decodeURIComponent(link.getAttribute("href").slice(1));
+  const target=document.getElementById(id);
+  if(!target)return;
+  event.preventDefault();
+  if(history.replaceState)history.replaceState(null,"","#"+id);
+  const top=target.getBoundingClientRect().top+window.pageYOffset-18;
+  window.scrollTo({top:Math.max(0,top),behavior:"smooth"});
+});
+document.getElementById("backStories").addEventListener("click",showStories);showStories();
 const rainLayer=document.getElementById("skyRain");for(let i=0;i<34;i++){const drop=document.createElement("i");drop.className="rain-drop";drop.style.left=(Math.random()*100)+"%";drop.style.animationDuration=(7+Math.random()*9)+"s";drop.style.animationDelay=(-Math.random()*15)+"s";drop.style.opacity=(.2+Math.random()*.5);rainLayer.append(drop)}
 </script></body></html>
