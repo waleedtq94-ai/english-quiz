@@ -76,12 +76,56 @@ body{position:relative}.quick-nav{position:sticky;top:8px;z-index:20;display:fle
 .translation-speak:active{transform:scale(.97)}
 @media(max-width:600px){.cover{min-height:560px;padding:48px 17px 38px}.cover-highlights{gap:7px}.cover-highlights span{font-size:11px;padding:8px 10px}.cover-sparkles{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.cover-orbit,.cover-sparkles{animation:none}}
+
+/* Black and crimson visual identity */
+:root{color-scheme:dark;--pink:#ff334f;--deep:#ff4058;--bg:#09090c;--line:#34343d}
+html,body{background:#09090c!important;color:#f2f2f4!important}
+body{background:radial-gradient(ellipse at 50% -15%,#351018 0%,#111015 42%,#08090c 78%)!important;animation:none!important}
+header.cover,.cover{background:radial-gradient(ellipse at 18% 22%,rgba(255,42,69,.22),transparent 34%),radial-gradient(ellipse at 85% 78%,rgba(155,13,35,.2),transparent 35%),linear-gradient(135deg,#08090c 0%,#171015 52%,#09090c 100%)!important;color:#fff;border-bottom:1px solid #70202d}
+.cover:before{background:radial-gradient(circle,#ff344f,transparent 70%)!important;opacity:.22}
+.cover:after{background:radial-gradient(circle,#8f142a,transparent 70%)!important;opacity:.25}
+.cover-orbit{border-color:rgba(255,64,88,.24)!important}
+.cover-sparkles,.cover-petals{color:#ff5268!important;text-shadow:0 0 16px #ff244b!important}
+.cover-flower{color:#ff4058!important;text-shadow:0 0 22px rgba(255,45,75,.6)!important}
+.cover-flower span{color:#fff!important}
+.cover .eyebrow{color:#ff8291!important}
+.cover h1,.cover p{color:#fff!important}
+.cover-sub{color:#ffb0ba!important}
+.cover-note{color:#d6cdd0!important}
+.cover-highlights span{background:rgba(255,45,70,.09)!important;border-color:rgba(255,80,100,.3)!important;color:#fff!important}
+.cover .start-link,.start-link{background:linear-gradient(110deg,#b51231,#ff4058)!important;color:#fff!important;box-shadow:0 8px 28px #c20d303f!important}
+main{color:#f1eef0}
+.panel,.intro,.reading-hub,.story-view,.story-text{background:linear-gradient(145deg,#17171d,#101015)!important;border-color:#383039!important;color:#f1eef0!important;box-shadow:0 12px 34px rgba(0,0,0,.35)!important}
+h2,.panel h2,.reading-top h2{color:#ff6378!important}
+.intro-kicker,.section-heading p,.count,.foot,.reading-top p,.reading-intro,.story-hint{color:#c0aeb3!important}
+.intro p{color:#d0c5c9!important}
+.level-roadmap div{background:linear-gradient(140deg,#28151c,#19171d)!important;border-color:#58303a!important;color:#ffb2bd!important}
+.level-roadmap small{color:#c6aeb4!important}
+.quick-nav{background:#151319ed!important;border-color:#493039!important}
+.quick-nav a,.tab.active,.reading-tab.active,.story-open,.back-stories{background:linear-gradient(110deg,#a90f2e,#f13b55)!important;color:white!important}
+.tab,.reading-tab{background:#17171d!important;border-color:#41323a!important;color:#ff8796!important}
+.word,.story-card,.saved-card{background:linear-gradient(140deg,#1b1a20,#121217)!important;border-color:#40343b!important;color:#f2edf0!important}
+.english,.story-card h3,.story-view h3{color:#ff697f!important}
+.arabic,.example-ar,.example-en,.story-text{color:#eee4e8!important;background:#211b21!important;border-color:#63313e!important}
+.arabic{background:#261b21!important}
+.sound,.sound-sentence,.translation-speak{background:linear-gradient(110deg,#a90f2e,#f13b55)!important;color:#fff!important}
+input,textarea,select{background:#17161c!important;color:#fff!important;border-color:#59404a!important}
+input::placeholder,textarea::placeholder{color:#aa989e!important}
+.story-card p,.saved-level{color:#c5b6bb!important}
+.story-status{background:#2b2026!important;color:#e5cbd2!important}
+.story-photos img,.story-card img{filter:saturate(.8)}
+.word-pop,.translation-popup{background:#1c171d!important;color:#fff!important;border:1px solid #743344!important}
+.translation-popup-value{color:#fff!important}
+button{accent-color:#f13b55}
+a{color:#ff7588}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}}
+
 </style></head><body>
 <header class="cover">
   <div class="cover-orbit orbit-one" aria-hidden="true"></div><div class="cover-orbit orbit-two" aria-hidden="true"></div>
   <div class="cover-sparkles" aria-hidden="true">✦　✧　✦　✧　✦</div>
-  <div class="cover-flower">💜 <span>SAKURA</span> 💙</div>
-  <p class="eyebrow">YOUR NEXT CHAPTER STARTS NOW</p>
+  <div class="cover-flower">✦ <span>ENGLISH JOURNEY</span> ✦</div>
+  <p class="eyebrow">ابدأ اليوم واصنع مستواك بنفسك</p>
   <h1>كتاب وليد للتعلم الإنجليزي</h1>
   <p class="cover-sub">رحلتك نحو الإنجليزية تبدأ بخطوة… وتصل بك إلى العالم</p>
   <p class="cover-note">تعلّم بذكاء، اقرأ بشغف، واستمع إلى النطق الصحيح. 1500 كلمة في ثلاثة مستويات، وقصص تفاعلية تساعدك على بناء لغتك بثقة.</p>
@@ -181,7 +225,7 @@ const level=readLevel;
 const palettes=level==="A2"?["#f9d9a8","#ed9bb8","#735ac8"]:level==="B1"?["#b9e7e0","#76a9d9","#5146b8"]:["#d4d7ff","#8d9cda","#3d477f"];
 const [a,b,c]=palettes;
 const scene=level==="A2"?'<circle cx="410" cy="95" r="42" fill="#fff2b3"/><path d="M0 300 Q110 190 220 280 T440 250 T700 260 V420 H0Z" fill="#8ecb9c"/><path d="M0 350 Q170 260 330 340 T700 310 V420 H0Z" fill="#5cae86"/><rect x="275" y="205" width="150" height="130" rx="12" fill="#fff3dc"/><path d="M255 215 L350 145 L445 215Z" fill="#d77b83"/><rect x="330" y="255" width="42" height="80" fill="#9b6b8a"/><circle cx="160" cy="270" r="26" fill="#f1bd79"/><path d="M130 315 Q160 280 190 315 L205 385 H115Z" fill="#6b83c8"/>':level==="B1"?'<path d="M0 330 L130 210 L250 330Z" fill="#fff"/><path d="M160 330 L340 145 L530 330Z" fill="#e8f1ff"/><path d="M270 330 L430 190 L590 330Z" fill="#fff"/><rect x="90" y="250" width="95" height="130" rx="8" fill="#f8e5bd"/><rect x="110" y="275" width="55" height="8" fill="#b58d6b"/><rect x="110" y="300" width="55" height="8" fill="#b58d6b"/><rect x="110" y="325" width="55" height="8" fill="#b58d6b"/><path d="M0 370 H700" stroke="#fff" stroke-width="7"/>':'<circle cx="350" cy="200" r="115" fill="none" stroke="#fff" stroke-width="9" opacity=".7"/><path d="M70 360 L245 135 L360 290 L470 115 L650 360Z" fill="#fff" opacity=".85"/><path d="M190 360 L350 200 L510 360Z" fill="#8796c9"/><path d="M0 380 Q180 330 350 380 T700 370 V420 H0Z" fill="#6476ad"/><circle cx="570" cy="95" r="34" fill="#fff2b3"/><path d="M315 90 Q350 55 385 90" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>';
-const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="700" height="420" rx="28" fill="url(#g)"/>'+scene+'<rect x="18" y="18" width="664" height="384" rx="22" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3"/><text x="350" y="392" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="'+c+'">SAKURA ENGLISH • '+level+'</text></svg>';
+const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 420"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient></defs><rect width="700" height="420" rx="28" fill="url(#g)"/>'+scene+'<rect x="18" y="18" width="664" height="384" rx="22" fill="none" stroke="#fff" stroke-opacity=".48" stroke-width="3"/><text x="350" y="392" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="'+c+'">ENGLISH • '+level+'</text></svg>';
 return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
 }
 function imageWithFallback(img,id,label){
